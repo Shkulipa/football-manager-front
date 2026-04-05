@@ -3,7 +3,12 @@
 .sidebarWrapper {
   position: relative;
   width: fit-content;
-  border-right: 1px solid $quaternary-color;
+  padding: 8px 12px 8px 8px;
+  background-color: #162338;
+  background-image:
+    linear-gradient(0deg, rgb(255 255 255 / 3%) 50%, transparent 50%),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 50%, transparent 50%);
+  background-size: 8px 8px;
 }
 
 .sidebar {
@@ -12,18 +17,55 @@
 
 .collapseBtn {
   position: absolute;
-  top: 39px;
-  right: 0;
+  top: 18px;
+  right: 4px;
   z-index: 1001;
 
-  width: 30px;
-  height: 30px;
-  padding: 5px;
-  transition: $transition;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: #d9a441;
+  border: 2px solid #0b1220 !important;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #0b1220;
+  transition:
+    transform 0.12s steps(2, end),
+    box-shadow 0.12s steps(2, end),
+    background-color 0.12s steps(2, end);
 
-  transform: translate(50%, 0) rotateZ(-180deg);
+  transform: translate(35%, 0) rotateZ(-180deg);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  svg path {
+    fill: #f7f4ea;
+  }
+
+  &:hover {
+    background-color: #c84b3a;
+    box-shadow: none;
+    transform: translate(calc(35% + 3px), 3px) rotateZ(-180deg);
+  }
 }
 
 .flip {
-  transform: translate(50%, 0) rotateZ(0deg);
+  transform: translate(35%, 0) rotateZ(0deg);
+
+  &:hover {
+    transform: translate(calc(35% + 3px), 3px) rotateZ(0deg);
+  }
+}
+
+@media (max-width: $tablet) {
+  .sidebarWrapper {
+    padding-right: 10px;
+  }
+
+  .collapseBtn {
+    width: 36px;
+    height: 36px;
+  }
 }

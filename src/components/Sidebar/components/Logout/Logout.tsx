@@ -2,8 +2,7 @@
 
 import { useAppDispatch } from '@/hooks/redux';
 import { Login } from '@/icons';
-import { MenuItem } from 'react-pro-sidebar';
-import styles from './Logout.module.scss';
+import { MenuItem, menuClasses } from 'react-pro-sidebar';
 import { logout } from '@/layouts/AuthLayout/store/user';
 
 export const Logout = (): JSX.Element => {
@@ -17,7 +16,14 @@ export const Logout = (): JSX.Element => {
 		<MenuItem
 			icon={<Login fill="red" width={30} height={30} direction="down" />}
 			onClick={logoutHandler}
-			className={styles.text}
+			rootStyles={{
+				[`.${menuClasses.button}`]: {
+					backgroundColor: '#4A2630'
+				},
+				[`.${menuClasses.button}:hover`]: {
+					backgroundColor: '#C84B3A'
+				}
+			}}
 		>
 			Logout
 		</MenuItem>

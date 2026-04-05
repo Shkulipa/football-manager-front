@@ -1,0 +1,193 @@
+@import '@/styles/variables';
+@import '@/styles/fonts';
+
+.page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	padding-bottom: 32px;
+	background-color: #162338;
+	background-image:
+		linear-gradient(0deg, rgb(255 255 255 / 3%) 50%, transparent 50%),
+		linear-gradient(90deg, rgb(255 255 255 / 3%) 50%, transparent 50%);
+	background-size: 8px 8px;
+}
+
+.hero {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	max-width: 1120px;
+	padding: 16px;
+	margin: 0 auto;
+	overflow: hidden;
+	background:
+		linear-gradient(180deg, #1b2a41 0 28px, transparent 28px 100%),
+		#22324a;
+	border: 4px solid #1a1a1a;
+	box-shadow: 8px 8px 0 #000;
+}
+
+.hero::before {
+	position: absolute;
+	inset: 8px;
+	pointer-events: none;
+	content: '';
+	border: 4px solid #5f7493;
+}
+
+.scoreboard {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px;
+	color: #f7f3e8;
+	text-transform: uppercase;
+	background-color: #17361f;
+	border: 4px solid #1a1a1a;
+}
+
+.scoreLabel,
+.scoreMeta,
+.videoCaption,
+.panelEyebrow {
+	font-size: 14px;
+	line-height: 1.2;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.scoreTitle {
+	font-size: clamp(28px, 3vw, 42px);
+	line-height: 1;
+	color: #c89b3c;
+	text-align: center;
+	text-shadow: 4px 0 0 #1a1a1a;
+}
+
+.contentStack {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.descriptionBlock {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	background-color: #31425d;
+	border: 4px solid #1a1a1a;
+	box-shadow: 4px 4px 0 #000;
+}
+
+.descriptionParagraph {
+	margin: 0;
+	font-family: $primaryFont;
+	font-size: 16px;
+	line-height: 1.35;
+	color: #d6deea;
+}
+
+.videoColumn {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	max-width: 960px;
+	margin: 0 auto;
+}
+
+.videoCaption {
+	align-self: center;
+	padding: 6px 12px;
+	color: #f7f3e8;
+	background-color: #6b5a3d;
+	border: 3px solid #1a1a1a;
+	box-shadow: 4px 4px 0 #000;
+}
+
+.videoFrame {
+	position: relative;
+	flex: 1;
+	padding: 12px;
+	background-color: #1b2a41;
+	border: 4px solid #1a1a1a;
+	box-shadow: 6px 6px 0 #000;
+}
+
+.videoFrame::before {
+	position: absolute;
+	inset: 8px;
+	pointer-events: none;
+	content: '';
+	border: 4px solid #5f7493;
+}
+
+.videoInner {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background-color: #000;
+	border: 4px solid #1a1a1a;
+}
+
+.video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+@media (max-width: 1200px) {
+	.hero {
+		max-width: none;
+	}
+}
+
+@media (max-width: 768px) {
+	.page {
+		padding-bottom: 24px;
+	}
+
+	.hero {
+		padding: 12px;
+		box-shadow: 6px 6px 0 #000;
+	}
+
+	.scoreboard {
+		justify-content: center;
+		text-align: center;
+	}
+
+	.scoreMeta,
+	.scoreLabel {
+		justify-self: center;
+	}
+
+	.descriptionBlock {
+		padding: 12px;
+	}
+}
+
+@media (max-width: 480px) {
+	.scoreTitle {
+		font-size: 24px;
+		text-shadow: 2px 0 0 #1a1a1a;
+	}
+
+	.descriptionParagraph {
+		font-size: 14px;
+	}
+
+	.scoreLabel,
+	.scoreMeta,
+	.videoCaption {
+		font-size: 12px;
+	}
+}
